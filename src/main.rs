@@ -1,5 +1,5 @@
 // GUI subsystem: no console window pops up when launched from Explorer.
-#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
+#![cfg_attr(windows, windows_subsystem = "windows")]
 
 mod app;
 mod backend;
@@ -64,10 +64,17 @@ fn report(result: Result<String, backend::Error>) {
 }
 
 fn run_gui() -> eframe::Result {
+    // App icon (RGBA, 64x64) used for the window chrome and taskbar while running.
+    let icon_data = eframe::egui::IconData {
+        rgba: include_bytes!("../assets/icon_64.rgba").to_vec(),
+        width: 64,
+        height: 64,
+    };
     let options = eframe::NativeOptions {
         viewport: ViewportBuilder::default()
             .with_inner_size([380.0, 560.0])
-            .with_min_inner_size([320.0, 400.0]),
+            .with_min_inner_size([320.0, 400.0])
+            .with_icon(icon_data),
         ..Default::default()
     };
     eframe::run_native(
